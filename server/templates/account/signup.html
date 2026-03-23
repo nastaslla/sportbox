@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static allauth account widget_tweaks %}
+
+{% block head_title %}Регистрация{% endblock head_title %}
+
+{% block content %}
+<div class="page">
+    <form class="page-form auth" method="post" action="{% url 'account_signup' %}" novalidate>
+        {% csrf_token %}
+        {{ redirect_field }}
+        <h1 class="page-form__title">Регистрация</h1>
+
+        <div class="page-form__fields">
+            <div class="page-form__field-group">
+                <label for="{{ form.email.id_for_label }}" class="page-form__label">Электронная почта</label>
+                {{ form.email|add_class:"page-form__input"|attr:"type=email"|attr:"placeholder:Электронная почта"|attr:"required" }}
+                <div class="page-form__error" id="email-error"></div>
+                {% if form.email.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.email.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="page-form__field-group">
+                <label for="{{ form.password1.id_for_label }}" class="page-form__label">Пароль</label>
+                <div class="page-form__password-wrapper">
+                    {{ form.password1|add_class:"page-form__input"|attr:"placeholder:Пароль"|attr:"required" }}
+                    <img src="{% static 'images/eye-disable.svg' %}"
+                         alt="Переключение видимости пароля"
+                         class="page-form__toggle-password"
+                         data-eye="{% static 'images/eye.svg' %}"
+                         data-eye-slash="{% static 'images/eye-slash.svg' %}"
+                         data-eye-disabled="{% static 'images/eye-disable.svg' %}">
+                </div>
+                <div class="page-form__error" id="password1-error"></div>
+                {% if form.password1.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.password1.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="page-form__field-group">
+                <label for="{{ form.password2.id_for_label }}" class="page-form__label">Подтвердите новый пароль</label>
+                <div class="page-form__password-wrapper">
+                    {{ form.password2|add_class:"page-form__input"|attr:"placeholder:Повторите пароль"|attr:"required" }}
+                    <img src="{% static 'images/eye-disable.svg' %}"
+                         alt="Переключение видимости пароля"
+                         class="page-form__toggle-password"
+                         data-eye="{% static 'images/eye.svg' %}"
+                         data-eye-slash="{% static 'images/eye-slash.svg' %}"
+                         data-eye-disabled="{% static 'images/eye-disable.svg' %}">
+                </div>
+                <div class="page-form__error" id="password2-error"></div>
+                {% if form.password2.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.password2.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.role.id_for_label }}" class="page-form__label">Роль</label>
+                <div class="select-wrapper">
+                    {{ form.role|add_class:"custom-select page-form__input"|attr:"placeholder:Роль"|attr:"required" }}
+                </div>
+                <div class="page-form__error" id="role-error"></div>
+                {% if form.role.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.role.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="page-form__field-group">
+                {% for error in form.non_field_errors %}
+                <div class="page-form__djerror">{{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <label class="page-form__checkbox-label">
+                <input type="checkbox" class="page-form__privacy-checkbox" name="privacy" required>
+                <div class="page-form__checkbox-text">
+                    Регистрируясь, я соглашаюсь<a href="#" class="page-form__privacy-link">с политикой
+                    конфиденциальности</a>
+                </div>
+            </label>
+            <div class="page-form__error" id="privacy-error"></div>
+        </div>
+
+        <div class="page-form__actions">
+            <button class="page-form__submit" type="submit">Создать аккаунт</button>
+            <div class="page-form__links">
+                <a class="page-form__link" href="{{ login_url }}">Уже есть аккаунт? Войти</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock content %}
+
+{% block javascript %}
+<script src="{% static 'javascript/validators/form-validator.js' %}"></script>
+<script src="{% static 'javascript/validators/signup-form-validator.js' %}"></script>
+<script src="{% static 'javascript/toggle-password.js' %}"></script>
+{% endblock %}

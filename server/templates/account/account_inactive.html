@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static allauth account widget_tweaks %}
+
+{% block head_title %}Восстановление пароля{% endblock head_title %}
+
+{% block content %}
+    <div class="page">
+        <form class="page-form auth" method="post" action="{% url 'account_reset_password' %}" novalidate>
+            {% csrf_token %}
+            {{ redirect_field }}
+            <h1 class="page-form__title">Аккаунт неактивен</h1>
+                    <p class="page-form__message">
+                        Эта учетная запись отключена.
+                    </p>
+                    <p class="page-form__message">
+                        Рекомендуем обратиться к администратору.
+                    </p>
+            <div class="page-form__actions">
+                <div class="page-form__links">
+                    <a class="page-form__link" href="{% url 'account_login' %}">Назад</a>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock content %}
