@@ -1,0 +1,24 @@
+{% load sass_tags static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block head_title %}SportBox{% endblock %}</title>
+    <link rel="stylesheet" href="{% sass_src 'style/base.scss' %}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    {% block style %}{% endblock %}
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<main class="{% if user.is_authenticated %}app--with-sidebar{% else %}app--full-width{% endif %}">
+    {% if user.is_authenticated %}
+    {% include "includes/sidebar.html" %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+<script src="{% static 'javascript/get-cookie.js' %}"></script>
+{% block javascript %}
+{% endblock %}
+</body>
+</html>

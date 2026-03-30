@@ -1,0 +1,36 @@
+{% load static %}
+{% load url_utils %}
+
+{% with url_name=request.resolver_match.view_name %}
+<div class="sidebar">
+    <div class="sidebar__header">
+        <div class="sidebar__logo">
+            <img src="{% static 'images/logo.svg' %}" alt="SportBox">
+        </div>
+    </div>
+    <div class="sidebar__menu">
+        {% if request.user.role == 'trainer' or request.user.role == 'manager' %}
+        <a class="sidebar__menu-item {% if url_name|url_in_group:'user_related' %}sidebar__menu-item--active{% endif %}"
+           href="{% url 'user_list_moderator' %}">
+            <img src="{% static 'images/users.svg' %}" alt="Пользователи">
+        </a>
+        {% endif %}
+        {% if request.user.role == 'trainer' or request.user.role == 'manager' %}
+        <a class="sidebar__menu-item {% if url_name|url_in_group:'payment_events_related' %}sidebar__menu-item--active{% endif %}"
+           href="{% url 'payment_event_list_moderator' %}">
+            <img src="{% static 'images/payment-events.svg' %}" alt="Пользователи">
+        </a>
+        {% endif %}
+        {% if request.user.role == 'trainer' or request.user.role == 'manager' %}
+        <a class="sidebar__menu-item {% if url_name|url_in_group:'payments_related' %}sidebar__menu-item--active{% endif %}"
+           href="{% url 'payment_list_moderator' %}">
+            <img src="{% static 'images/payments.svg' %}" alt="Пользователи">
+        </a>
+        {% endif %}
+        <a class="sidebar__menu-item {% if url_name|url_in_group:'profile_related' and not url_name|url_in_group:'user_related' %}sidebar__menu-item--active{% endif %}"
+           href="{% url 'profile_view' %}">
+            <img src="{% static 'images/profile.svg' %}" alt="Профиль">
+        </a>
+    </div>
+</div>
+{% endwith %}
