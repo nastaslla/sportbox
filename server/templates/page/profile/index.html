@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+{% block head_title %}Профиль{% endblock %}
+
+{% block content %}
+    <div class="page">
+        <div class="page-tabs">
+            <div class="page-tabs__menu">
+                {% include "page/includes/profile_tabs.html" %}
+            </div>
+            {% block profile_content %}{% endblock %}
+        </div>
+    </div>
+{% endblock %}

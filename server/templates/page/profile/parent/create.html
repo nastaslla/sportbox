@@ -1,0 +1,88 @@
+{% extends "page/profile/index.html" %}
+{% load widget_tweaks static %}
+{% block profile_content %}
+<div class="page-tabs__content">
+    <form method="post" class="page-form" novalidate>
+        {% csrf_token %}
+        <div class="page-form__fields">
+            <div class="page-form__field-group">
+                <label for="{{ form.full_name.id_for_label }}" class="page-form__label">ФИО</label>
+                {{ form.full_name|add_class:"page-form__input"|attr:"placeholder:Фамилия Имя Отчество"|attr:"required" }}
+                <div class="page-form__error" id="full-name-error"></div>
+                {% if form.full_name.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.full_name.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.email.id_for_label }}" class="page-form__label">Электронная почта</label>
+
+                {{ form.email|add_class:"page-form__input"|attr:"type:email"|attr:"placeholder:example@flagman-it.ru" }}
+                <div class="page-form__error" id="email-error"></div>
+                {% if form.email.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.email.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.phone.id_for_label }}" class="page-form__label">Номер телефона</label>
+
+                {{ form.phone|add_class:"page-form__input"|attr:"placeholder:+7(999)999-99-99"|attr:"required" }}
+                <div class="page-form__error" id="phone-error"></div>
+                {% if form.phone.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.phone.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.birth_date.id_for_label }}" class="page-form__label">Дата рождения</label>
+
+                {{ form.birth_date|add_class:"page-form__input" }}
+                <div class="page-form__error" id="birth-date-error"></div>
+                {% if form.birth_date.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.birth_date.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.relation.id_for_label }}" class="page-form__label">Степень родства</label>
+
+                <div class="select-wrapper">
+                    {{ form.relation|add_class:"custom-select page-form__input"|attr:"required" }}
+                </div>
+                <div class="page-form__error" id="relation-error"></div>
+                {% if form.relation.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.relation.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+            <div class="page-form__djerror">{{ error }}</div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        <button class="page-form__submit" type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'javascript/validators/form-validator.js' %}"></script>
+<script src="{% static 'javascript/validators/parent-form-validator.js' %}"></script>
+{% endblock %}

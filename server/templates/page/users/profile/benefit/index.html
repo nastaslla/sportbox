@@ -1,0 +1,45 @@
+{% extends "page/users/profile/index.html" %}
+{% load widget_tweaks static %}
+{% block profile_content %}
+<div class="page-tabs__content page-tabs__content--cards">
+    <div class="page-form">
+        <div class="objects-list--no-button objects-list">
+            {% regroup benefits by created_at|date:"d.m.Y" as benefit_groups %}
+            {% for group in benefit_groups %}
+            {% for benefit in group.list %}
+            {% if user.role == 'manager' %}
+            <a href="{% url 'user_benefit_edit' user_pk=profile_user.id benefit_pk=benefit.id %}" class="objects-list__card">
+                {% else %}
+                <div class="objects-list__card">
+                    {% endif %}
+                    <div class="objects-list__card-status-wrapper">
+                        <div class="objects-list__card-status objects-list__card-status--{{ benefit.status }}">
+                            {% if benefit.status == "pending" %}
+                            <img src="{% static 'images/pending.svg' %}" alt="pending"> На модерации
+                            {% elif benefit.status == "paid" %}
+                            <img src="{% static 'images/paid.svg' %}" alt="paid">
+                            Одобрено
+                            {% elif benefit.status == "failed" %}
+                            <img src="{% static 'images/failed.svg' %}" alt="failed">
+                            Отклонено
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="objects-list__card-group">
+                        <div class="objects-list__card-field">
+                            {{ benefit.name }}
+                        </div>
+                    </div>
+                    {% if user.role == 'manager' %}
+            </a>
+            {% else %}
+            </div>
+            {% endif %}
+        {% endfor %}
+        {% empty %}
+        <div class="objects-list__empty-message empty-message">Льгот нет</div>
+        {% endfor %}
+    </div>
+</div>
+</div>
+{% endblock %}

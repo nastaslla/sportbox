@@ -1,0 +1,26 @@
+{% extends "page/profile/index.html" %}
+{% load static %}
+
+{% block profile_content %}
+<div class="page-tabs__content">
+    <div class="page-form">
+        <div class="qrcode__card">
+            <img onclick="window.open('{% url 'payment_event_list' %}', '_self')" src="{% static 'images/end.svg' %}"
+                 class="qrcode__card-end" alt="Назад">
+            <div class="qrcode__card-wrapper">
+                {% if event.description %}
+                <div class="qrcode__card-header">
+                    {{ event.description }}
+                </div>
+                {% endif %}
+                <div class="qrcode__card-group">
+                    <div class="qrcode__card-field">
+                        {{ event.amount }} ₽ • {{ event.organization.name }}
+                    </div>
+                </div>
+                <img class="qrcode-img" src="{{ qr_image }}" alt="QR">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

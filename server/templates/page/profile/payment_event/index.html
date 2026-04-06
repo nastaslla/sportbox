@@ -1,0 +1,30 @@
+{% extends "page/profile/index.html" %}
+
+{% block profile_content %}
+    <div class="page-tabs__content page-tabs__content--cards">
+        <div class="page-form">
+            <div class="objects-list">
+                {% for event in events %}
+                    <a href="{% url 'payment_public_qr_code' event.pk %}" class="objects-list__card">
+                        {% if event.description %}
+                            <div class="objects-list__card-header">
+                                {{ event.description }}
+                            </div>
+                        {% endif %}
+
+                        <div class="objects-list__card-group">
+                            <div class="objects-list__card-field">
+                                {{ event.amount }} ₽ • {{ event.organization.name }}
+                            </div>
+                        </div>
+                        <div class="objects-list__submit">Оплатить</div>
+                    </a>
+                {% empty %}
+                    <div class="objects-list__empty-message empty-message">
+                        Платежных событий нет
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

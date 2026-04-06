@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="modal-container">
+    {{ users_background_html|safe }}
+</div>
+<a href="{% url 'user_list_moderator' %}" class="modal-background"></a>
+<a href="{% url 'user_list_moderator' %}" class="modal-close">
+    <img src="{% static 'images/modal-close.svg' %}" alt="Close">
+</a>
+<div class="page modal">
+    <div class="page-tabs">
+        <div class="page-tabs__menu">
+            {% include "page/users/includes/profile_tabs.html" %}
+        </div>
+        {% block profile_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

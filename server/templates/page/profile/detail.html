@@ -1,0 +1,131 @@
+{% extends "page/profile/index.html" %}
+{% load widget_tweaks static %}
+
+{% block profile_content %}
+<div class="page-tabs__content">
+    <form method="post" class="page-form" novalidate>
+        {% csrf_token %}
+        <div class="page-form__fields">
+            {% if request.user.role == 'sportsman' %}
+            <div class="page-form__field-group">
+                <label for="{{ form.sport_school.id_for_label }}" class="page-form__label">Спортивная школа</label>
+                {{ form.sport_school|add_class:"page-form__input"|attr:"placeholder:Введите" }}
+                <div class="page-form__error" id="sport_school-error"></div>
+                <div class="suggestions-wrapper" style="position: relative;">
+                    <div class="suggestions-dropdown" id="suggestions-dropdown-sport_school"></div>
+                </div>
+                {% if form.sport_school.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.sport_school.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+            <div class="page-form__field-group">
+                <label for="{{ form.sport_type.id_for_label }}" class="page-form__label">Вид спорта</label>
+                <div class="select-wrapper">
+                    {{ form.sport_type|add_class:"custom-select page-form__input"|attr:"required" }}
+                </div>
+                <div class="page-form__error" id="sport_type-error"></div>
+                {% if form.sport_type.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.sport_type.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                <div class="page-form__djerror">{{ error }}</div>
+                {% endfor %}
+                {% endif %}
+            </div>
+            {% if request.user.role == 'sportsman' %}
+            <div class="page-form__field-group">
+                <label for="{{ form.coach.id_for_label }}" class="page-form__label">Тренер</label>
+                <div class="select-wrapper">
+                    {{ form.coach|add_class:"custom-select page-form__input"|attr:"required" }}
+                </div>
+                <div class="page-form__error" id="coach-error"></div>
+                {% if form.coach.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.coach.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                <div class="page-form__djerror">{{ error }}</div>
+                {% endfor %}
+                {% endif %}
+            </div>
+            {% endif %}
+            <div class="page-form__field-group">
+                <label for="{{ form.rank.id_for_label }}" class="page-form__label">Звание/разряд</label>
+                <div class="select-wrapper">
+                    {{ form.rank|add_class:"custom-select page-form__input"|attr:"required" }}
+                </div>
+                <div class="page-form__error" id="rank-error"></div>
+                {% if form.rank.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.rank.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                <div class="page-form__djerror">{{ error }}</div>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.rank_order_number.id_for_label }}" class="page-form__label">Номер приказа</label>
+                {{ form.rank_order_number|add_class:"page-form__input"|attr:"placeholder:Введите" }}
+                <div class="page-form__error" id="rank_order_number-error"></div>
+                <div class="suggestions-wrapper" style="position: relative;">
+                    <div class="suggestions-dropdown" id="suggestions-dropdown-rank_order_number"></div>
+                </div>
+                {% if form.rank_order_number.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.rank_order_number.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.rank_date.id_for_label }}" class="page-form__label">Дата получения звания/разряда</label>
+                {{ form.rank_date|add_class:"page-form__input" }}
+                <div class="page-form__error" id="rank-date-error"></div>
+                {% if form.rank_date.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.rank_date.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+            <div class="page-form__djerror">{{ error }}</div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        <button class="page-form__submit" type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'javascript/validators/form-validator.js' %}"></script>
+{% if request.user.role == 'trainer' %}
+<script src="{% static 'javascript/validators/profile-detail-trainer-form-validator.js' %}"></script>
+{% else %}
+<script src="{% static 'javascript/search-address-profile-detail.js' %}"></script>
+<script src="{% static 'javascript/validators/profile-detail-form-validator.js' %}"></script>
+{% endif %}
+{% endblock %}

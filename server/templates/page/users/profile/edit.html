@@ -1,0 +1,122 @@
+{% extends "page/users/profile/index.html" %}
+{% load widget_tweaks static %}
+
+{% block profile_content %}
+<div class="page-tabs__content">
+    <form method="post" enctype="multipart/form-data" class="page-form" novalidate>
+        {% csrf_token %}
+        <div class="page-form__fields">
+            <div class="page-form__photo">
+                <div id="page-photo-container"
+                     data-photo-url="{% if user.photo %}{{ user.photo.url }}{% endif %}"
+                     data-initials="{% if user.full_name %}{{ user.full_name|slice:':2'|upper }}{% else %}{{ user.username|slice:':2'|upper }}{% endif %}">
+                </div>
+
+                <input class="page-form__photo-input" type="file" id="id_photo" name="photo" accept="image/*">
+
+                <div class="page-form__photo-modal" id="photo-modal">
+                    <div class="page-form__photo-modal-content">
+                        <div class="page-form__photo-modal__button" id="change-photo">
+                            <img src="{% static 'images/pencil.svg' %}" alt="">
+                            Изменить
+                        </div>
+                        <div class="page-form__photo-modal__button" id="delete-photo">
+                            <img src="{% static 'images/people.svg' %}" alt="">
+                            Удалить
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-form__field-group">
+                <label for="{{ form.full_name.id_for_label }}" class="page-form__label">ФИО</label>
+                {{ form.full_name|add_class:"page-form__input"|attr:"placeholder:Не указано"|attr:"required"|attr:"readonly" }}
+                <div class="page-form__error" id="full-name-error"></div>
+                {% if form.full_name.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.full_name.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.email.id_for_label }}" class="page-form__label">Электронная почта</label>
+                {{ form.email|add_class:"page-form__input"|attr:"type:email"|attr:"placeholder:Не указано"|attr:"required"|attr:"readonly" }}
+                <div class="page-form__error" id="email-error"></div>
+                {% if form.email.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.email.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.phone.id_for_label }}" class="page-form__label">Номер телефона</label>
+                {{ form.phone|add_class:"page-form__input"|attr:"placeholder:Не указано"|attr:"required"|attr:"readonly" }}
+                <div class="page-form__error" id="phone-error"></div>
+                {% if form.phone.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.phone.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.birth_date.id_for_label }}" class="page-form__label">Дата рождения</label>
+                {{ form.birth_date|add_class:"page-form__input"|attr:"readonly" }}
+                <div class="page-form__error" id="birth-date-error"></div>
+                {% if form.birth_date.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.birth_date.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.address.id_for_label }}" class="page-form__label">Адрес проживания</label>
+                {{ form.address|add_class:"page-form__input"|attr:"placeholder:Не указано"|attr:"required"|attr:"readonly" }}
+                <div class="page-form__error" id="address-error"></div>
+                <div class="suggestions-wrapper" style="position: relative;">
+                    <div class="suggestions-dropdown" id="suggestions-dropdown-address"></div>
+                </div>
+                {% if form.address.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.address.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.educational_institution.id_for_label }}" class="page-form__label">Место учебы</label>
+                {{ form.educational_institution|add_class:"page-form__input"|attr:"placeholder:Не указано"|attr:"required"|attr:"readonly" }}
+                <div class="page-form__error" id="educational_institution-error"></div>
+                <div class="suggestions-wrapper" style="position: relative;">
+                    <div class="suggestions-dropdown" id="suggestions-dropdown-educational_institution"></div>
+                </div>
+                {% if form.educational_institution.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.educational_institution.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+            <div class="page-form__djerror">{{ error }}</div>
+            {% endfor %}
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'javascript/profile-photo.js' %}"></script>
+{% endblock %}

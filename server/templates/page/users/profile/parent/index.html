@@ -1,0 +1,35 @@
+{% extends "page/users/profile/index.html" %}
+{% load widget_tweaks static %}
+{% block profile_content %}
+<div class="page-tabs__content page-tabs__content--cards">
+    <div class="page-form">
+        <div class="objects-list--no-button objects-list">
+            {% for parent in parents %}
+            <div class="objects-list__card">
+                <div class="objects-list__card-header">
+                    {{ parent.get_relation_display }}
+                </div>
+                <div class="objects-list__card-field">
+                    {{ parent.full_name }}
+                </div>
+                {% if parent.email %}
+                <div class="objects-list__card-field">
+                    {{ parent.email }}
+                </div>
+                {% endif %}
+                <div class="objects-list__card-field">
+                    {{ parent.phone|default:"не указан" }}
+                </div>
+                {% if parent.birth_date %}
+                <div class="objects-list__card-field">
+                    {{ parent.birth_date|date:"d.m.Y" }}
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="objects-list__empty-message empty-message">Представителей нет</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

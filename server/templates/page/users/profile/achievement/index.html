@@ -1,0 +1,52 @@
+{% extends "page/users/profile/index.html" %}
+{% load widget_tweaks static %}
+{% block profile_content %}
+<div class="page-tabs__content page-tabs__content--cards">
+    <div class="page-form">
+        <div class="objects-list--no-button objects-list">
+            {% regroup achievements by created_at|date:"d.m.Y" as achievement_groups %}
+            {% for group in achievement_groups %}
+            {% for achievement in group.list %}
+            {% if user.role == 'manager' %}
+            <a href="{% url 'user_achievement_edit' user_pk=profile_user.id achievement_pk=achievement.id %}" class="objects-list__card">
+            {% else %}
+            <div class="objects-list__card">
+            {% endif %}
+                <div class="objects-list__card-status-wrapper">
+                    <div class="objects-list__card-status objects-list__card-status--{{ achievement.status }}">
+                        {% if achievement.status == "pending" %}
+                        <img src="{% static 'images/pending.svg' %}" alt="pending"> На модерации
+                        {% elif achievement.status == "paid" %}
+                        <img src="{% static 'images/paid.svg' %}" alt="paid">
+                        Одобрено
+                        {% elif achievement.status == "failed" %}
+                        <img src="{% static 'images/failed.svg' %}" alt="failed">
+                        Отклонено
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="objects-list__card-header">
+                    {{ achievement.created_at|date:"d.m.Y" }}
+                </div>
+                <div class="objects-list__card-group">
+                    <div class="objects-list__card-field">
+                        {% if achievement.place == 'other' and achievement.custom_place %}
+                        {{ achievement.custom_place }} место
+                        {% else %}
+                        {{ achievement.get_place_display }}
+                        {% endif %} • {{ achievement.name }}
+                    </div>
+                </div>
+            {% if user.role == 'manager' %}
+            </a>
+            {% else %}
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% empty %}
+            <div class="objects-list__empty-message empty-message">Истории достижений нет</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

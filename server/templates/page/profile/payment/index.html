@@ -1,0 +1,51 @@
+{% extends "page/profile/index.html" %}
+{% load static %}
+
+{% block profile_content %}
+<div class="page-tabs__content page-tabs__content--cards">
+    <div class="page-form">
+        <div class="objects-list">
+            {% regroup payments by created_at|date:"d.m.Y" as payment_groups %}
+            {% for group in payment_groups %}
+            <div class="objects-list-date-group">
+                <div class="objects-list-date-header">{{ group.grouper }}</div>
+                {% for payment in group.list %}
+                <div class="objects-list__card">
+                    <div class="objects-list__card-status-wrapper">
+                        <div class="objects-list__card-status objects-list__card-status--{{ payment.status }}">
+                            {% if payment.status == "pending" %}
+                            <img src="{% static 'images/pending.svg' %}" alt="pending"> Ожидание
+                            {% elif payment.status == "paid" %}
+                            <img src="{% static 'images/paid.svg' %}" alt="paid">
+                            Оплата прошла
+                            {% elif payment.status == "failed" %}
+                            <img src="{% static 'images/failed.svg' %}" alt="fail">
+                            Ошибка оплаты
+                            {% endif %}
+                        </div>
+                        {% if payment.status == "failed" %}
+                        <img onclick="window.open('{% url 'payment_qr_code' payment.payment_event.id %}', '_self')"
+                             class="objects-list__card--return" src="{% static 'images/return.svg' %}"
+                             alt="return">
+                        {% endif %}
+                    </div>
+                    {% if payment.payment_event.description %}
+                    <div class="objects-list__card-header">
+                        {{ payment.payment_event.description }}
+                    </div>
+                    {% endif %}
+                    <div class="objects-list__card-group">
+                        <div class="objects-list__card-field">
+                            {{ payment.payment_event.amount }} ₽ • {{ payment.payment_event.organization.name }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% empty %}
+            <div class="objects-list__empty-message empty-message">Истории платежей нет</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

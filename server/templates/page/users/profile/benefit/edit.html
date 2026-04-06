@@ -1,0 +1,76 @@
+{% extends "page/users/profile/index.html" %}
+{% load widget_tweaks static %}
+{% block profile_content %}
+<div class="page-tabs__content">
+    <form method="post" class="page-form" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="page-form__fields">
+            <div class="page-form__field-group">
+                <label for="{{ form.name.id_for_label }}" class="page-form__label">Название</label>
+                {{ form.name|add_class:"page-form__input"|attr:"placeholder:Введите"|attr:"required"|attr:"readonly" }}
+                <div class="page-form__error" id="name-error"></div>
+                {% if form.name.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.full_name.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.status.id_for_label }}" class="page-form__label">Статус</label>
+                <div class="select-wrapper">
+                    {{ form.status|add_class:"custom-select page-form__input" }}
+                </div>
+                <div class="page-form__error" id="status-error"></div>
+                {% if form.status.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.status.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="page-form__field-group">
+                <label for="{{ form.document_file.id_for_label }}" class="page-form__label">Файл документа</label>
+                <div class="file-wrapper">
+                    {{ form.document_file|add_class:"file-input" }}
+                    <label for="{{ form.document_file.id_for_label }}" class="page-form__input file-label">
+                        <span class="file-text">
+                            {% if form.instance.document_file %}
+                            {{ form.instance.document_file.name|cut:"benefits/documents/" }}
+                            {% else %}
+                            Загрузить
+                            {% endif %}
+                        </span>
+                        <span class="file-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="14" viewBox="0 0 12 14" fill="currentColor">
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                      d="M10.5 11C10.5 11.8284 9.82843 12.5 9 12.5H3C2.17157 12.5 1.5 11.8284 1.5 11L1.5 3C1.5 2.17157 2.17157 1.5 3 1.5L5.75736 1.5C6.15518 1.5 6.53672 1.65804 6.81802 1.93934L10.0607 5.18198C10.342 5.46328 10.5 5.84482 10.5 6.24264V11ZM11.1213 4.12132C11.6839 4.68393 12 5.44699 12 6.24264L12 11C12 12.6569 10.6569 14 9 14H3C1.34315 14 0 12.6569 0 11V3C0 1.34315 1.34315 0 3 0H5.75736C6.55301 0 7.31607 0.316071 7.87868 0.87868L11.1213 4.12132ZM3.46967 8.78033C3.17678 8.48744 3.17678 8.01256 3.46967 7.71967C3.76256 7.42678 4.23744 7.42678 4.53033 7.71967L5.25 8.43934V6.25C5.25 5.83579 5.58579 5.5 6 5.5C6.41421 5.5 6.75 5.83579 6.75 6.25V8.43934L7.46967 7.71967C7.76256 7.42678 8.23744 7.42678 8.53033 7.71967C8.82322 8.01256 8.82322 8.48744 8.53033 8.78033L6.53033 10.7803C6.23744 11.0732 5.76256 11.0732 5.46967 10.7803L3.46967 8.78033Z"/>
+                            </svg>
+                        </span>
+                    </label>
+                </div>
+                <div class="page-form__error" id="document_file-error"></div>
+                {% if form.document_file.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.document_file.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+            <div class="page-form__djerror">{{ error }}</div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        <button class="page-form__submit" type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block javascript %}
+<script src="{% static 'javascript/custom-place.js' %}"></script>
+{% endblock %}
