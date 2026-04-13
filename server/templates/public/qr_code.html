@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load widget_tweaks static %}
+{% block head_title %}{% if event.description %}
+{{ event.description }}
+{% endif %}
+{{ current_amount }}₽
+{{ event.organization.name }}
+{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="public-qr">
+        <div onclick="sharePage()" class="public-qr__header">
+            Поделиться
+            <img src="{% static 'images/share.svg' %}" alt="Поделиться">
+        </div>
+        <div class="public-qr__header-sub objects-list__card">
+            {% if event.description %}
+            <div class="objects-list__card-header">
+                {{ event.description }}
+            </div>
+            {% endif %}
+            <div class="objects-list__card-group">
+                <div class="objects-list__card-field">
+                    {{ current_amount }} ₽ • {{ event.organization.name }}
+                </div>
+            </div>
+        </div>
+        <div class="public-qr__container">
+            <img id="qrcode-box" class="qrcode-img" src="{{ qr_image }}" alt="QR">
+        </div>
+
+        <form class="public-qr__form" method="get" action="">
+            <div class="page-form__field-group">
+                <label class="page-form__label">ФИО плательщика</label>
+                {% if request.user.is_authenticated and request.user.full_name %}
+                <input
+                        type="text"
+                        class="page-form__input"
+                        value="{{ request.user.full_name }}"
+                        readonly
+                >
+                {% else %}
+                {{ form.payer_name|add_class:"page-form__input"|attr:"placeholder:Введите ФИО"|attr:"required:required" }}
+
+                {% if form.payer_name.errors %}
+                <div class="page-form__djerror">
+                    {% for error in form.payer_name.errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endif %}
+            </div>
+            <div class="public-qr__form-group">
+                <div class="page-form__field-group">
+                    <label for="{{ form.amount.id_for_label }}" class="page-form__label">Сумма платежа</label>
+                    {{ form.amount|add_class:"page-form__input"|attr:"placeholder:Введите сумму" }}
+                </div>
+                <button type="submit" class="public-qr__submit">
+                    Обновить QR
+                </button>
+            </div>
+            <a href="{% url 'payment_event_list' %}" class="public-qr__form-link"> Отказаться от оплаты</a>
+        </form>
+        <div class="public-qr__manual">
+            Для оплаты: откройте приложение банка, отсканируйте QR-код и подтвердите платеж,
+        </div>
+    </div>
+</div>
+<script src="{% static 'javascript/qr-code-utils.js' %}"></script>
+{% endblock %}

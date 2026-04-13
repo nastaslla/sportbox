@@ -1,0 +1,17 @@
+{% extends "page/payment/modal_form_extract/index.html" %}
+{% load widget_tweaks static %}
+{% block modal_form_content %}
+<form method="post" class="page-form" enctype="multipart/form-data" novalidate id="fileUploadForm">
+    {% csrf_token %}
+    <div class="page-form__field">
+        <div class="page-form__file-draganddrop">
+            <div class="page-form__file-text">Бросьте файл сюда</div>
+            <label for="{{ form.statement_file.id_for_label }}" class="page-form__file">
+                <div class="page-form__submit">Загрузить файл</div>
+                {{ form.statement_file|add_class:"page-form__file-none" }}
+            </label>
+        </div>
+    </div>
+</form>
+<script src="{% static 'javascript/draganddropfile.js' %}"></script>
+{% endblock %}

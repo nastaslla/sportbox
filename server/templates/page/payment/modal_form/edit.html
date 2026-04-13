@@ -1,0 +1,69 @@
+{% extends "page/payment/modal_form/index.html" %}
+{% load widget_tweaks static %}
+{% block modal_form_content %}
+{% block style %}
+{{ form.media }}
+{% endblock %}
+<form method="post" class="page-form" novalidate>
+    {% csrf_token %}
+    <div class="page-form__fields">
+
+        <div class="page-form__field-group">
+            <label for="{{ form.users.id_for_label }}" class="page-form__label">Участники платежа</label>
+            <div class="select-wrapper">
+                {{ form.users|add_class:"custom-select page-form__input" }}
+            </div>
+            <div class="page-form__error" id="users-error"></div>
+            {% if form.users.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.users.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="page-form__field-group">
+            <label for="{{ form.payer_name.id_for_label }}" class="page-form__label">Плательщик</label>
+            {{ form.payer_name|add_class:"page-form__input"|attr:"placeholder:Введите"|attr:"readonly" }}
+            <div class="page-form__error" id="payer_name-error"></div>
+            {% if form.payer_name.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.payer_name.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="page-form__field-group">
+            <label for="{{ form.amount.id_for_label }}" class="page-form__label">Сумма платежа</label>
+            {{ form.amount|add_class:"page-form__input"|attr:"placeholder:Введите"|attr:"readonly" }}
+            <div class="page-form__error" id="amount-error"></div>
+            {% if form.amount.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.amount.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+         <div class="page-form__field-group">
+            <label for="{{ form.status.id_for_label }}" class="page-form__label">Статус</label>
+            <div class="select-wrapper">
+                {{ form.status|add_class:"custom-select page-form__input" }}
+            </div>
+            <div class="page-form__error" id="status-error"></div>
+            {% if form.status.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.status.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <button class="page-form__submit" type="submit">Сохранить</button>
+</form>
+{% endblock %}

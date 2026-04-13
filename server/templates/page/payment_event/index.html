@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load widget_tweaks static %}
+{% block head_title %}Пожертвования{% endblock %}
+{% block content %}
+<div class="page">
+    <div class="payment-events">
+        <div class="page__header">
+            <div class="page__header-text">
+                Пожертвования
+            </div>
+            <div class="page__header-group">
+                <a href="{% url 'payment_event_add_moderator' %}" class="page-form__submit page-form__submit" type="submit">Создать пожертвование</a>
+            </div>
+        </div>
+        <a class="page__search-submit" href="">Фильтры <img src="{% static 'images/filters.svg' %}" alt="Фильтры"></a>
+        <div class="page__search">
+            <form method="get" class="page-form">
+                <div class="page-form__fields">
+                    <div class="page-form__field-group">
+                        <label for="{{ search_form.description.id_for_label }}" class="page-form__label">Название</label>
+                        {{ search_form.description|add_class:"page-form__input"|attr:"placeholder:Введите" }}
+                    </div>
+                    <div class="page-form__field-group">
+                        <label for="{{ search_form.mandatory_for.id_for_label }}" class="page-form__label">Обязательно для</label>
+                        <div class="select-wrapper">
+                            {{ search_form.mandatory_for|add_class:"custom-select page-form__input" }}
+                        </div>
+                    </div>
+                    <div class="page-form__field-group">
+                        <label for="{{ search_form.amount.id_for_label }}" class="page-form__label">Сумма в рублях</label>
+                        {{ search_form.amount|add_class:"page-form__input"|attr:"placeholder:Любая" }}
+                    </div>
+                    <button class="page-form__submit page-form__submit--transparent" type="submit">Найти</button>
+                </div>
+            </form>
+        </div>
+        <div class="page__table">
+            <div class="page__body">
+                <div class="page__head">
+                    <div class="page__columns page__columns-payment-events">
+                        <div class="page__column">
+                            Название
+                        </div>
+                        <div class="page__column">
+                            Обязательно для
+                        </div>
+                        <div class="page__column">
+                            Сумма
+                        </div>
+                    </div>
+                </div>
+                <div class="page__rows">
+                    {% for payment_event in payment_events %}
+                    <a href="{% url 'payment_event_edit_moderator' pk=payment_event.pk %}" class="page__row">
+                        <div class="page__columns-mob">
+                            <div class="page__columns page__columns-payment-events">
+                                <div class="page__column">
+                                    {{ payment_event.description|default:"Не указано" }}
+                                </div>
+                                <div class="page__column">
+                                    {{ payment_event.get_mandatory_for_display|default:"Не указано" }}
+                                </div>
+                                <div class="page__column">
+                                    {{ payment_event.amount|default:"Не указано" }} ₽
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="page__pagination">
+            <a class="page__pagination-item {% if not page_obj.has_previous %}disabled{% endif %}"
+               {% if page_obj.has_previous %}
+               href="?page=1{% for key, value in request.GET.items %}
+               {% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}"
+               {% endif %}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="10" viewBox="0 0 11 10" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M10.5303 2.03033C10.8232 1.73744 10.8232 1.26256 10.5303 0.96967C10.2374 0.676777 9.76256 0.676777 9.46967 0.96967L5.96967 4.46967C5.67678 4.76256 5.67678 5.23744 5.96967 5.53033L9.46967 9.03033C9.76256 9.32322 10.2374 9.32322 10.5303 9.03033C10.8232 8.73744 10.8232 8.26256 10.5303 7.96967L7.56066 5L10.5303 2.03033ZM5.53033 2.03033C5.82322 1.73744 5.82322 1.26256 5.53033 0.96967C5.23744 0.676776 4.76256 0.676776 4.46967 0.96967L0.969669 4.46967C0.676777 4.76256 0.676777 5.23744 0.969669 5.53033L4.46967 9.03033C4.76256 9.32322 5.23744 9.32322 5.53033 9.03033C5.82322 8.73744 5.82322 8.26256 5.53033 7.96967L2.56066 5L5.53033 2.03033Z"
+                          fill="black" fill-opacity="0.85"/>
+                </svg>
+            </a>
+            <a class="page__pagination-item {% if not page_obj.has_previous %}disabled{% endif %}"
+               {% if page_obj.has_previous %}
+               href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}
+               {% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}"
+               {% endif %}>
+                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M6.53033 0.96967C6.82322 1.26256 6.82322 1.73744 6.53033 2.03033L2.56066 6L6.53033 9.96967C6.82322 10.2626 6.82322 10.7374 6.53033 11.0303C6.23744 11.3232 5.76256 11.3232 5.46967 11.0303L0.96967 6.53033C0.676777 6.23744 0.676777 5.76256 0.96967 5.46967L5.46967 0.96967C5.76256 0.676777 6.23744 0.676777 6.53033 0.96967Z"
+                          fill="black" fill-opacity="0.85"/>
+                </svg>
+            </a>
+
+            {% for num in page_range %}
+            {% if num == '...' %}
+            <div class="page__pagination-text disabled">...</div>
+            {% else %}
+            {% if num == page_obj.number %}
+            <div class="page__pagination-text active">{{ num }}</div>
+            {% else %}
+            <a class="page__pagination-text"
+               href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                {{ num }}</a>
+            {% endif %}
+            {% endif %}
+            {% endfor %}
+
+            <a class="page__pagination-item {% if not page_obj.has_next %}disabled{% endif %}"
+               {% if page_obj.has_next %}
+               href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}
+               {% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}"
+               {% endif %}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M0.46967 11.0303C0.176777 10.7374 0.176777 10.2626 0.46967 9.96967L4.43934 6L0.46967 2.03033C0.176776 1.73744 0.176776 1.26256 0.469669 0.96967C0.762563 0.676777 1.23744 0.676777 1.53033 0.96967L6.03033 5.46967C6.32322 5.76256 6.32322 6.23744 6.03033 6.53033L1.53033 11.0303C1.23744 11.3232 0.762563 11.3232 0.46967 11.0303Z"
+                          fill="black" fill-opacity="0.85"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

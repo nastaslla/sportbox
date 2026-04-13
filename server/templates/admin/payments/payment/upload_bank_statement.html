@@ -1,0 +1,23 @@
+{% extends "admin/change_form.html" %}
+{% block content_title %}<h1>{{ title }}</h1>{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    <form method="post" enctype="multipart/form-data" class="form-horizontal">
+        {% csrf_token %}
+
+        {% if form.errors %}
+        <p class="errornote">Пожалуйста, исправьте ошибки ниже.</p>
+        {{ form.non_field_errors }}
+        {% endif %}
+
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+
+        <div class="submit-row">
+            <input type="submit" value="Загрузить" class="default" style="float: right">
+        </div>
+    </form>
+</div>
+{% endblock %}

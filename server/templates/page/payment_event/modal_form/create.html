@@ -1,0 +1,93 @@
+{% extends "page/payment_event/modal_form/index.html" %}
+{% load widget_tweaks static %}
+{% block modal_form_content %}
+{% block style %}
+{{ form.media }}
+{% endblock %}
+<form method="post" class="page-form" novalidate>
+    {% csrf_token %}
+    <div class="page-form__fields">
+        <div class="page-form__field-group">
+            <label for="{{ form.organization.id_for_label }}" class="page-form__label">Организация</label>
+            <div class="select-wrapper">
+                {{ form.organization|add_class:"custom-select page-form__input"|attr:"required" }}
+            </div>
+            <div class="page-form__error" id="organization-error"></div>
+            {% if form.organization.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.organization.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="page-form__field-group">
+            <label for="{{ form.description.id_for_label }}" class="page-form__label">Описание</label>
+            {{ form.description|add_class:"page-form__textarea"|attr:"placeholder:Введите"|attr:"required" }}
+            <div class="page-form__error" id="description-error"></div>
+            {% if form.description.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.description.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="page-form__field-group">
+            <label for="{{ form.amount.id_for_label }}" class="page-form__label">Сумма в рублях</label>
+            {{ form.amount|add_class:"page-form__input"|attr:"placeholder:Укажите сумму"|attr:"required" }}
+            <div class="page-form__error" id="amount-error"></div>
+            {% if form.amount.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.amount.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="page-form__field-group">
+            <label for="{{ form.mandatory_for.id_for_label }}" class="page-form__label">Обязательно для</label>
+            <div class="select-wrapper">
+                {{ form.mandatory_for|add_class:"custom-select page-form__input" }}
+            </div>
+            <div class="page-form__error" id="mandatory_for-error"></div>
+            {% if form.mandatory_for.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.mandatory_for.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="page-form__field-group">
+            <label for="{{ form.sections.id_for_label }}" class="page-form__label">Секции</label>
+            <div class="select-wrapper">
+                {{ form.sections|add_class:"custom-select page-form__input" }}
+            </div>
+            <div class="page-form__error" id="sections-error"></div>
+            {% if form.sections.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.sections.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="page-form__field-group">
+            <label for="{{ form.users.id_for_label }}" class="page-form__label">Видно пользователям</label>
+            <div class="select-wrapper">
+                {{ form.users|add_class:"custom-select page-form__input" }}
+            </div>
+            <div class="page-form__error" id="users-error"></div>
+            {% if form.users.errors %}
+            <div class="page-form__djerror">
+                {% for error in form.users.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <button class="page-form__submit" type="submit">Сохранить</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="modal-container">
+    {{ payment_events_background_html|safe }}
+</div>
+<a href="{% url 'payment_event_list_moderator' %}" class="modal-background"></a>
+<a href="{% url 'payment_event_list_moderator' %}" class="modal-close">
+    <img src="{% static 'images/modal-close.svg' %}" alt="Close">
+</a>
+<div class="page modal">
+    <div class="page-modal">
+        <div class="page-modal--header">Пожертвование</div>
+        {% block modal_form_content %}
+        {% endblock %}
+    </div>
+</div>
+{% endblock %}
