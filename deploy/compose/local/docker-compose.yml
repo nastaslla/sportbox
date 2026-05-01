@@ -1,0 +1,35 @@
+services:
+  sportbox:
+    build:
+      context: ../../..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: "/code/.venv/bin/python -m gunicorn server.wsgi:application --workers 4 --threads 2 --bind 0.0.0.0:8000 --timeout 60 --keep-alive 5"
+    networks:
+      - web
+    environment:
+      SPORTBOX_SECRET_KEY: django-insecure-2ir9^a5640woil^9g8j*+33qap7wg&t8z)fvli08jwynuc4c%@
+      SPORTBOX_DEBUG: 1
+      SPORTBOX_ALLOWED_HOSTS: "*"
+      SPORTBOX_CORS_ORIGIN_ALLOW_ALL: 1
+      SPORTBOX_CSRF_TRUSTED_ORIGINS: http://localhost:8000
+      SPORTBOX_DATABASE_URL: postgres://postgres:postgres@postgresql:5432/sportbox
+      SPORTBOX_EMAIL_BACKEND: django.core.mail.backends.console.EmailBackend
+      SPORTBOX_EMAIL_HOST:
+      SPORTBOX_EMAIL_PORT: 587
+      SPORTBOX_EMAIL_USE_TLS: 1
+      SPORTBOX_EMAIL_HOST_USER:
+      SPORTBOX_EMAIL_HOST_PASSWORD:
+      SPORTBOX_DEFAULT_FROM_EMAIL:
+      SPORTBOX_SERVER_EMAIL:
+      SPORTBOX_ACCOUNT_EMAIL_VERIFICATION: none
+      SPORTBOX_ACCOUNT_EMAIL_SUBJECT_PREFIX: "SportBox "
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      - "traefik.http.routers.dragon.rule=Host(`sportbox.localhost`)"
+      - "traefik.http.services.dragon.loadbalancer.server.port=8000"
+      - "traefik.http.routers.dragon.priority=20"
+networks:
+  web:
+    external: true

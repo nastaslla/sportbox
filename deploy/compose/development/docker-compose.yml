@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  sportbox:
+    image: hub.54fz.club/library/sportbox:development
+    restart: unless-stopped
+    command: "/code/.venv/bin/python -m gunicorn settings.wsgi:application --workers 4 --threads 2 --bind 0.0.0.0:8000 --timeout 60 --keep-alive 5"
+    networks:
+      - web
+    environment:
+      SPORTBOX_SECRET_KEY: django-insecure-2ir9^a5640woil^9g8j*+33qap7wg&t8z)fvli08jwynuc4c%@
+      SPORTBOX_DEBUG: 1
+      SPORTBOX_ALLOWED_HOSTS: sportbox.devnation.ru
+      SPORTBOX_CORS_ORIGIN_ALLOW_ALL: 1
+      SPORTBOX_CSRF_TRUSTED_ORIGINS: https://sportbox.devnation.ru
+      SPORTBOX_DATABASE_URL: postgres://magnum:tSS-zH9-rgC-rJ3@172.16.0.231:5432/sportbox_dev
+    deploy:
+      labels:
+        - "traefik.enable=true"
+        - "traefik.docker.network=web"
+        - "traefik.http.routers.sportbox.rule=Host(`sportbox.devnation.ru`)"
+        - "traefik.http.services.sportbox.loadbalancer.server.port=8000"
+networks:
+  web:
+    external: true
